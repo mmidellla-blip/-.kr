@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $consultation_url = function_exists( 'della_theme_consultation_url' ) ? della_theme_consultation_url() : home_url( '/' );
-$quick_phone     = get_theme_mod( 'della_phone', '1844-1087' );
+$quick_phone     = get_theme_mod( 'della_phone', '1522-3394' );
 $quick_phone_tel = 'tel:' . preg_replace( '/[^0-9+]/', '', $quick_phone );
 
 $quick_menu_items = array(
@@ -53,7 +53,7 @@ $quick_menu_items = array(
 );
 
 $quick_menu_items = apply_filters( 'della_quick_menu_items', $quick_menu_items );
-$quick_menu_hours = apply_filters( 'della_quick_menu_hours', '09:00 ~ 22:00' );
+$quick_menu_hours = apply_filters( 'della_quick_menu_hours', '평일 08~24시 · 주말 09~19시' );
 
 $quick_menu_icons = array(
 	'selftest' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',

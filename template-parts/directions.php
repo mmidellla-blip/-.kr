@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $road_address   = get_theme_mod( 'della_road_address', '경기 수원시 영통구 광교중앙로248번길 7-2' );
 $road_address2  = get_theme_mod( 'della_road_address2', '원희캐슬광교 B동 902호, 903호' );
 $lot_address    = get_theme_mod( 'della_lot_address', '경기 수원시 영통구 하동 989' );
-$phone          = get_theme_mod( 'della_phone', '1844-1087' );
+$phone          = get_theme_mod( 'della_phone', '1522-3394' );
 $naver_reserve_url = get_theme_mod( 'della_naver_reserve_url', 'https://naver.me/FQVkj6Eh' );
 if ( ! $naver_reserve_url ) {
 	$naver_reserve_url = 'https://naver.me/FQVkj6Eh';
@@ -38,8 +38,8 @@ $directions_schema = array(
 		'longitude' => 127.06464575446904,
 	),
 	'openingHoursSpecification' => array(
-		array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ), 'opens' => '09:00', 'closes' => '19:00' ),
-		array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Saturday', 'Sunday' ), 'opens' => '09:00', 'closes' => '18:00' ),
+		array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ), 'opens' => '08:00', 'closes' => '23:59' ),
+		array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Saturday', 'Sunday' ), 'opens' => '09:00', 'closes' => '19:00' ),
 	),
 );
 ?>
@@ -86,8 +86,8 @@ $directions_schema = array(
 						<div class="directions-hours-col-content">
 							<p class="directions-label"><?php esc_html_e( '전화상담', 'della-theme' ); ?></p>
 							<p class="directions-value">
-								<?php esc_html_e( '월-금 09:00-19:00', 'della-theme' ); ?><br>
-								<?php esc_html_e( '토-일 09:00-18:00', 'della-theme' ); ?>
+								<?php esc_html_e( '월-금 08:00-24:00', 'della-theme' ); ?><br>
+								<?php esc_html_e( '토-일 09:00-19:00', 'della-theme' ); ?>
 							</p>
 							<p class="directions-small">*<?php esc_html_e( '영업시간 외 카카오톡 게시판 문의는 확인 즉시 순차적으로 연락드리고 있습니다.', 'della-theme' ); ?></p>
 						</div>
