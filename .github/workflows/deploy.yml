@@ -1,10 +1,7 @@
 name: Build / Deploy
 
-# 같은 테마(della-theme)를 두 사이트에 올립니다. push 한 번으로 두 곳 모두 배포됩니다.
-#   수원성범죄전문변호사.kr : 비밀값 FTP_HOST / FTP_USER / FTP_PASSWORD
-#   suwon-lawyer.org       : 비밀값 FTP_HOST_ORG / FTP_USER_ORG / FTP_PASSWORD_ORG
-#                            (아직 없으면 이 단계만 건너뛰고 경고를 남깁니다)
-# 예전에는 suwon-lawyer-theme 저장소가 suwon-lawyer.org 에 따로 올렸습니다(2026-12-01 이 저장소로 합침).
+# 테마(della-theme)를 수원성범죄전문변호사.kr 에 올립니다. 비밀값 FTP_HOST / FTP_USER / FTP_PASSWORD
+# suwon-lawyer.org 는 테스트용이라 2026-12-07 배포 대상에서 뺐습니다.
 
 on:
   push:
@@ -13,8 +10,6 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    env:
-      HAS_ORG: ${{ secrets.FTP_HOST_ORG != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -49,27 +44,3 @@ jobs:
             **/purgecss.config.cjs
             **/package.json
             **/package-lock.json
-
-      # .kr 업로드가 실패해도 .org 는 따로 올립니다(빌드가 성공했을 때만). 어느 한쪽이라도 실패하면 이 실행은 실패로 표시됩니다.
-      - name: FTP Deploy (suwon-lawyer.org)
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && env.HAS_ORG == 'true' }}
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_HOST_ORG }}
-          username: ${{ secrets.FTP_USER_ORG }}
-          password: ${{ secrets.FTP_PASSWORD_ORG }}
-          local-dir: ./
-          server-dir: /public_html/wp-content/themes/della-theme/
-          exclude: |
-            **/node_modules/**
-            **/.git/**
-            **/assets/css/src/**
-            **/build-css.php
-            **/split-css.php
-            **/purgecss.config.cjs
-            **/package.json
-            **/package-lock.json
-
-      - name: suwon-lawyer.org 접속 정보 없음
-        if: ${{ env.HAS_ORG != 'true' }}
-        run: echo "::warning::FTP_HOST_ORG 비밀값이 없어 suwon-lawyer.org 배포를 건너뛰었습니다. 저장소 Settings > Secrets and variables > Actions 에 FTP_HOST_ORG / FTP_USER_ORG / FTP_PASSWORD_ORG 를 추가하세요."
