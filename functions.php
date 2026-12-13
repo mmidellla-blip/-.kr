@@ -15,6 +15,9 @@ define( 'DELLA_THEME_VERSION', '1.0.1' );
 /** /llms.txt (AI 검색용 사이트 안내) */
 require_once get_template_directory() . '/inc/llms-txt.php';
 
+/** www → non-www 301 (운영 도메인만) */
+require_once get_template_directory() . '/inc/www-redirect.php';
+
 /** canonical·OG/Twitter URL 전용 기준 도메인 (내부 링크·home_url 과 분리). */
 if ( ! defined( 'DELLA_CANONICAL_BASE_URL' ) ) {
 	define( 'DELLA_CANONICAL_BASE_URL', 'https://수원성범죄전문변호사.kr' );
