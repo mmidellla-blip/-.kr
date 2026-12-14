@@ -17,6 +17,7 @@ require_once get_template_directory() . '/inc/llms-txt.php';
 
 /** www → non-www 301 (운영 도메인만) */
 require_once get_template_directory() . '/inc/www-redirect.php';
+require_once get_template_directory() . '/inc/indexnow-key.php';
 
 /** canonical·OG/Twitter URL 전용 기준 도메인 (내부 링크·home_url 과 분리). */
 if ( ! defined( 'DELLA_CANONICAL_BASE_URL' ) ) {
