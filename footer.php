@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="footer-divider" aria-hidden="true"></div>
 
 			<div class="footer-addresses footer-addresses-desk">
-				<p class="footer-address-line"><?php esc_html_e( '서울사무소', 'della-theme' ); ?>: <?php esc_html_e( '서울 서초구 서초중앙로 123 (서초동), 13층 (서초동, 엘렌타워)', 'della-theme' ); ?></p>
+				<p class="footer-address-line"><?php esc_html_e( '서울사무소', 'della-theme' ); ?>: <?php esc_html_e( '서울특별시 강남구 테헤란로 326 아이타워 16층', 'della-theme' ); ?></p>
 				<p class="footer-address-line"><?php esc_html_e( '수원 사무소', 'della-theme' ); ?>: <?php esc_html_e( '수원시 영통구 광교중앙로248번길 7-2, B동 902-903호(하동, 원희캐슬광교)', 'della-theme' ); ?></p>
 				<p class="footer-address-line"><?php esc_html_e( '인천 사무소', 'della-theme' ); ?>: <?php esc_html_e( '인천시 미추홀구 학익소로 66, 403-404호(학익동, 선정빌딩)', 'della-theme' ); ?></p>
 			</div>
@@ -43,7 +43,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<span class="footer-accordion-icon" aria-hidden="true"></span>
 				</summary>
 				<div class="footer-addresses-content">
-					<p class="footer-address-line"><?php esc_html_e( '서울사무소', 'della-theme' ); ?>: <?php esc_html_e( '서울 서초구 서초중앙로 123 (서초동), 13층 (서초동, 엘렌타워)', 'della-theme' ); ?></p>
+					<p class="footer-address-line"><?php esc_html_e( '서울사무소', 'della-theme' ); ?>: <?php esc_html_e( '서울특별시 강남구 테헤란로 326 아이타워 16층', 'della-theme' ); ?></p>
 					<p class="footer-address-line"><?php esc_html_e( '수원 사무소', 'della-theme' ); ?>: <?php esc_html_e( '수원시 영통구 광교중앙로248번길 7-2, B동 902-903호(하동, 원희캐슬광교)', 'della-theme' ); ?></p>
 					<p class="footer-address-line"><?php esc_html_e( '인천 사무소', 'della-theme' ); ?>: <?php esc_html_e( '인천시 미추홀구 학익소로 66, 403-404호(학익동, 선정빌딩)', 'della-theme' ); ?></p>
 				</div>
