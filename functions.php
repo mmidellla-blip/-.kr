@@ -1941,7 +1941,7 @@ function della_theme_front_page_meta_100() {
 	$lng  = apply_filters( 'della_theme_schema_geo_longitude', 127.06464575446904 );
 	$has_map = get_theme_mod( 'della_has_map_url', '' );
 	if ( ( ! is_string( $has_map ) || trim( $has_map ) === '' ) && is_numeric( $lat ) && is_numeric( $lng ) ) {
-		$has_map = 'https://www.google.com/maps?q=' . $lat . ',' . $lng;
+		$has_map = 'https://kko.to/2tQ_xcEhY'; // 카카오맵 수원사무소(형사홈 오시는 길 Go to map과 같은 주소)
 	}
 	$area_served_names = apply_filters( 'della_theme_schema_area_served', array( '수원', '용인', '성남', '화성', '동탄', '오산', '평택', '안양', '의왕', '안산', '이천', '안성' ) );
 	$area_served = array();

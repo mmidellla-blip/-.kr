@@ -51,7 +51,55 @@ $directions_schema = array(
 		</header>
 
 		<div class="directions-map-wrap" role="region" aria-label="<?php esc_attr_e( '오시는 길 지도', 'della-theme' ); ?>">
-			<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3174.1542162437577!2d127.06464575446904!3d37.2914787038032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357b5b13d373e1ad%3A0x8fbd3f4b48e1f519!2z6rK96riw64-EIOyImOybkOyLnCDsmIHthrXqtawg6rSR6rWQ7KSR7JWZ66GcMjQ467KI6ri4IDctMg!5e0!3m2!1sko!2skr!4v1770765985898!5m2!1sko!2skr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="<?php esc_attr_e( '오시는 길 지도', 'della-theme' ); ?>"></iframe>
+			<div id="daumRoughmapContainer1656517629822" class="root_daum_roughmap root_daum_roughmap_landing directions-kakao-map" data-map-timestamp="1656517629822" data-map-key="2ashx" title="<?php esc_attr_e( '법무법인 동주 수원사무소 카카오맵', 'della-theme' ); ?>"></div>
+			<style>.directions-map-wrap .directions-kakao-map{position:absolute;top:0;left:0;width:100% !important;height:100%}</style>
+			<script>
+			/* 카카오 퍼가기 지도: 지도 칸이 화면 가까이 오면 불러와 칸 크기에 맞춰 그림(형사홈·음주홈 js/location-map.js 방식, 카카오 새 주소 t1.kakaocdn.net) */
+			(function () {
+				var box = document.getElementById('daumRoughmapContainer1656517629822');
+				if (!box) return;
+				var wrap = box.parentNode;
+				function render() {
+					if (box.getAttribute('data-rendered') === '1' || !(window.daum && window.daum.roughmap && typeof window.daum.roughmap.Lander === 'function')) return;
+					box.setAttribute('data-rendered', '1');
+					new window.daum.roughmap.Lander({
+						timestamp: box.getAttribute('data-map-timestamp'),
+						key: box.getAttribute('data-map-key'),
+						mapWidth: String(wrap.offsetWidth || 640),
+						mapHeight: String(wrap.offsetHeight || 480)
+					}).render();
+				}
+				function load() {
+					if (window.daum && window.daum.roughmap && window.daum.roughmap.Lander) { render(); return; }
+					var nativeWrite = document.write;
+					document.write = function (html) {
+						document.write = nativeWrite;
+						var m = String(html).match(/src=['"]([^'"]+)['"]/);
+						if (!m) return;
+						var s = document.createElement('script');
+						s.charset = 'UTF-8';
+						s.src = m[1];
+						s.onload = render;
+						document.head.appendChild(s);
+					};
+					var loader = document.createElement('script');
+					loader.charset = 'UTF-8';
+					loader.className = 'daum_roughmap_loader_script';
+					loader.src = 'https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js';
+					document.head.appendChild(loader);
+				}
+				if ('IntersectionObserver' in window) {
+					var io = new IntersectionObserver(function (entries) {
+						for (var i = 0; i < entries.length; i++) {
+							if (entries[i].isIntersecting) { io.disconnect(); load(); return; }
+						}
+					}, { rootMargin: '400px 0px' });
+					io.observe(wrap);
+				} else {
+					load();
+				}
+			})();
+			</script>
 		</div>
 
 		<div class="directions-info">
