@@ -3,6 +3,8 @@
 // 네이버·티맵 키는 사이트 주소(도메인)를 각 서비스 키 설정에 허용해야 지도가 뜬다(공개용 키).
 (function () {
 	var NAVER_KEY = 'oc65nq16ly';
+	// 네이버 키 2개 사용: 허용 주소 10개 제한 때문에 dongju-main 키에 등록된 사이트는 그 키로 (2026-12-16 델라)
+	if (/^(www\.)?(dongju-lawfirm\.com|trafficdrinking-law-dongju\.com|dongju-criminal-victim\.com|foreign-law-dongju\.com|criminal-law-dongju\.com|student-tomolaw\.com|fraudembezzlement-dongju\.com|readerself\.com|suffecool\.net|xn--z92bxy2dq4n5saj51ac2a47b75rb5y\.kr)$/.test(location.hostname)) NAVER_KEY = 'gze4rmlaz6';
 	var TMAP_KEY = 'TVMuk0OslQ3kDVGlmUlIq56QtL07Vae13CvQQ2Qm';
 	var OFFICE = { lat: 37.286746, lng: 127.055972 };
 	var ICON_BASE = (window.dellaMapIcons || '') ;
