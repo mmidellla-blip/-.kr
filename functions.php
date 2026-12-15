@@ -2406,6 +2406,15 @@ function della_theme_scripts() {
 	}
 
 	// JS — 테마 전용 외부 스크립트 없음 (메뉴/헤더/슬라이더 등은 인라인 스크립트로만 동작).
+
+	// 사무소 지도 탭(카카오·네이버·티맵·구글): 홈 '오시는 길' 지도 아래에 붙음 (2026-12-16 델라)
+	if ( is_front_page() ) {
+		$map_js = $theme_dir . '/assets/map-tabs/map-providers.js';
+		if ( file_exists( $map_js ) ) {
+			wp_enqueue_script( 'della-map-providers', $theme_uri . '/assets/map-tabs/map-providers.js', array(), (string) filemtime( $map_js ), true );
+			wp_add_inline_script( 'della-map-providers', 'window.dellaMapIcons=' . wp_json_encode( $theme_uri . '/assets/images/map/' ) . ';', 'before' );
+		}
+	}
 }
 add_action( 'wp_enqueue_scripts', 'della_theme_scripts' );
 
