@@ -2097,6 +2097,141 @@ function della_theme_output_faqpage_schema() {
 add_action( 'wp_head', 'della_theme_output_faqpage_schema', 2 );
 
 /**
+ * 화면에 나가는 글 본문에서 문답을 뽑아 FAQPage mainEntity로 만든다.
+ * 문답이 2개 미만이거나 빈 질문·답이 있으면 빈 배열.
+ *
+ * @param string $content the_content 결과 HTML.
+ * @return array
+ */
+function della_theme_get_post_faq_entities( $content ) {
+	if ( ! class_exists( 'DOMDocument' ) || ! preg_match( '/자주 묻는 질문|FAQ|Q\s*\d*\s*[.:]/u', $content ) ) {
+		return array();
+	}
+	// br·블록 경계에서 앞뒤 단어가 붙지 않게 파싱용 사본에만 공백을 넣는다.
+	$html = preg_replace( '/<(?:br|\/(?:p|li|t[dhr]|h[1-6]|div))\b/iu', ' $0', $content );
+	if ( null === $html ) {
+		return array();
+	}
+	$doc             = new DOMDocument();
+	$previous_errors = libxml_use_internal_errors( true );
+	$loaded          = $doc->loadHTML( '<?xml encoding="UTF-8"><body>' . $html );
+	libxml_clear_errors();
+	libxml_use_internal_errors( $previous_errors );
+	$body = $loaded ? $doc->getElementsByTagName( 'body' )->item( 0 ) : null;
+	if ( ! $body ) {
+		return array();
+	}
+
+	$clean = static function ( $text ) {
+		return trim( (string) preg_replace( '/[\s\x{A0}]+/u', ' ', $text ) );
+	};
+	$marker  = '/^(?:FAQ|Q)\s*\d*\s*[.:]\s*/u';
+	$items   = array();
+	$open    = false; // 답을 받는 중인지.
+	$section = 0;     // "자주 묻는 질문" 제목의 단계. 0이면 구역 밖.
+	foreach ( $body->childNodes as $node ) {
+		$tag  = $node->nodeName;
+		$text = $clean( $node->textContent );
+		if ( XML_ELEMENT_NODE !== $node->nodeType || '' === $text ) {
+			continue;
+		}
+		$level = preg_match( '/^h([1-6])$/', $tag, $m ) ? (int) $m[1] : 0;
+		$bold  = '';
+		if ( 'p' === $tag ) {
+			foreach ( $node->childNodes as $child ) {
+				if ( in_array( $child->nodeName, array( 'strong', 'b' ), true ) ) {
+					$bold .= $child->textContent;
+				}
+			}
+		}
+		$is_marked  = ( $level || $clean( $bold ) === $text ) && preg_match( $marker, $text );
+		$in_section = $section && ( $level > $section || 'p' === $tag ) && '?' === substr( $text, -1 );
+		if ( $is_marked || $in_section ) {
+			$items[] = array(
+				'question' => (string) preg_replace( $marker, '', $text ),
+				'answers'  => array(),
+			);
+			$open    = true;
+		} elseif ( $level ) {
+			$open = false;
+			if ( preg_match( '/자주 묻는 질문|FAQ/u', $text ) ) {
+				$section = $level;
+			} elseif ( $level <= $section ) {
+				$section = 0;
+			}
+		} elseif ( $open && in_array( $tag, array( 'p', 'ul', 'ol', 'table', 'figure', 'blockquote' ), true ) ) {
+			$items[ count( $items ) - 1 ]['answers'][] = array( $tag, $text );
+		}
+	}
+	if ( count( $items ) < 2 ) {
+		return array();
+	}
+
+	// 마지막 답 뒤에는 글 맺음말·상담 권유가 이어지므로 첫 문단(과 바로 뒤 목록)까지만 쓴다.
+	$last    = count( $items ) - 1;
+	$answers = $items[ $last ]['answers'];
+	$keep    = isset( $answers[1] ) && in_array( $answers[1][0], array( 'ul', 'ol' ), true ) ? 2 : 1;
+	$items[ $last ]['answers'] = array_slice( $answers, 0, $keep );
+
+	$entities = array();
+	foreach ( $items as $item ) {
+		$answer = (string) preg_replace( '/^A\s*\d*\s*[.:]\s*/u', '', implode( ' ', array_column( $item['answers'], 1 ) ) );
+		if ( '' === $item['question'] || '' === $answer ) {
+			return array();
+		}
+		$entities[] = array(
+			'@type'          => 'Question',
+			'name'           => $item['question'],
+			'acceptedAnswer' => array(
+				'@type' => 'Answer',
+				'text'  => $answer,
+			),
+		);
+	}
+	return $entities;
+}
+
+/**
+ * FAQPage JSON-LD — 문답이 있는 글 상세의 본문 끝에 출력
+ */
+function della_theme_append_post_faqpage_schema( $content ) {
+	static $done_id = 0; // the_content가 여러 번 돌아도 한 글에 한 번만 출력.
+	if ( ! della_theme_should_run_seo() || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$post = get_post();
+	if ( ! $post || get_queried_object_id() !== $post->ID || $done_id === $post->ID || '' !== $post->post_password ) {
+		return $content;
+	}
+	// 발췌문은 태그를 지우고 쓰므로 제외하고, 본문에 이미 FAQPage가 있으면 겹치지 않게 한다.
+	if ( ! is_string( $content ) || doing_filter( 'get_the_excerpt' ) || false !== strpos( $content, '"FAQPage"' ) ) {
+		return $content;
+	}
+	try {
+		$main_entity = della_theme_get_post_faq_entities( $content );
+	} catch ( Throwable $e ) {
+		return $content;
+	}
+	if ( empty( $main_entity ) ) {
+		return $content;
+	}
+	$json = wp_json_encode(
+		array(
+			'@context'   => 'https://schema.org',
+			'@type'      => 'FAQPage',
+			'mainEntity' => $main_entity,
+		),
+		JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG
+	);
+	if ( ! $json ) {
+		return $content;
+	}
+	$done_id = $post->ID;
+	return $content . '<script type="application/ld+json">' . $json . '</script>';
+}
+add_filter( 'the_content', 'della_theme_append_post_faqpage_schema', 100000 );
+
+/**
  * Google Analytics 4 (GA4) — head에 gtag 스크립트 출력 (복수 측정 ID 지원)
  */
 function della_theme_ga4_script() {
