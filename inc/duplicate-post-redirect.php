@@ -19,6 +19,8 @@ function della_theme_redirect_duplicate_post() {
 	}
 	// utm 같은 ?값은 이어 준다. p=4238처럼 글을 고르는 워드프레스 값은 되돌아와 돌 수 있어 뺀다.
 	$query = (string) wp_parse_url( remove_query_arg( $GLOBALS['wp']->public_query_vars, $uri ), PHP_URL_QUERY );
+	// 캐시에 남으면 ?값이 떨어지고, 301을 되돌려도 계속 이동한다.
+	do_action( 'litespeed_control_set_nocache', 'della 301' );
 	wp_safe_redirect( get_permalink( 4231 ) . ( '' !== $query ? '?' . $query : '' ), 301 );
 	exit;
 }
