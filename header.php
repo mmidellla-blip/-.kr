@@ -35,17 +35,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 		}
 	}
 	?>
-	<?php wp_head(); ?>
 	<?php
-	// Canonical: wp_head(플러그인) 이후 단 1회만 출력 — DELLA_CANONICAL_BASE_URL + REQUEST_URI 경로.
-	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && function_exists( 'della_theme_get_canonical_url' ) ) {
+	// AIOSEO는 쪽마다 내보내는 메타가 달라서, 실제 출력에 없는 것만 테마가 채운다.
+	// 속성 순서·따옴표가 달라도 찾도록 태그로 읽는다.
+	ob_start();
+	wp_head();
+	$della_head = (string) ob_get_clean();
+	echo $della_head; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_head 출력 그대로.
+	$della_has  = array();
+	$della_tags = new WP_HTML_Tag_Processor( $della_head );
+	while ( $della_tags->next_tag() ) {
+		if ( 'META' === $della_tags->get_tag() && '' !== trim( (string) $della_tags->get_attribute( 'content' ) ) ) {
+			$della_has[ strtolower( (string) $della_tags->get_attribute( 'name' ) ) ]     = true;
+			$della_has[ strtolower( (string) $della_tags->get_attribute( 'property' ) ) ] = true;
+		} elseif ( 'LINK' === $della_tags->get_tag() && 'canonical' === strtolower( trim( (string) $della_tags->get_attribute( 'rel' ) ) ) ) {
+			$della_has['canonical'] = true;
+		}
+	}
+	if ( function_exists( 'della_theme_output_non_home_og_twitter_meta' ) ) {
+		della_theme_output_non_home_og_twitter_meta( empty( $della_has['og:title'] ), empty( $della_has['twitter:title'] ) );
+	}
+	// Canonical: DELLA_CANONICAL_BASE_URL + REQUEST_URI 경로.
+	if ( empty( $della_has['canonical'] ) && function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && function_exists( 'della_theme_get_canonical_url' ) ) {
 		$canonical_url = della_theme_get_canonical_url();
 		if ( $canonical_url ) {
 			echo '<link rel="canonical" href="' . esc_url( $canonical_url ) . '">' . "\n";
 		}
 	}
-	// AIOSEO/테마 메타에 description이 없을 때를 대비해 테마에서 1회 출력 (홈은 홈 전용 메타에서 처리하므로 제외)
-	if ( ! is_front_page() && ( ! function_exists( 'della_theme_should_run_seo' ) || della_theme_should_run_seo() ) && function_exists( 'della_theme_get_fallback_description' ) ) {
+	// 설명문이 없을 때만 테마가 1회 출력 (홈은 홈 전용 메타에서 처리하므로 제외)
+	if ( empty( $della_has['description'] ) && ! is_front_page() && ( ! function_exists( 'della_theme_should_run_seo' ) || della_theme_should_run_seo() ) && function_exists( 'della_theme_get_fallback_description' ) ) {
 		$della_desc = della_theme_get_fallback_description();
 		if ( is_string( $della_desc ) && trim( $della_desc ) !== '' ) {
 			echo '<meta name="description" content="' . esc_attr( trim( $della_desc ) ) . '" />' . "\n";
