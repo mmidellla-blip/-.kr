@@ -3522,6 +3522,20 @@ function della_theme_lawyer_profile_page_meta() {
 }
 
 /**
+ * 변호사 상세 설명문. 등록 전문분야는 형사가 아닌 것도 있어 다루는 사건과 따로 적는다.
+ *
+ * @param array<string, mixed> $lawyer 변호사 정보.
+ * @return string
+ */
+function della_theme_lawyer_description( $lawyer ) {
+	$desc = $lawyer['name'] . ' 변호사 프로필. 수원 성범죄 전문변호사로 강제추행·카촬·디지털성범죄 사건을 초기 상담부터 조사·재판까지 직접 대응합니다.';
+	if ( ! empty( $lawyer['specialties'] ) && is_array( $lawyer['specialties'] ) ) {
+		$desc .= ' 대한변호사협회 등록 전문분야: ' . implode( '·', $lawyer['specialties'] ) . '.';
+	}
+	return $desc . ' 학력·경력 안내.';
+}
+
+/**
  * 현재 요청에 맞는 meta description 한 줄 반환 (플러그인·캐시와 무관하게 최종 폴백용).
  * header.php에서 wp_head() 직후 호출해 </head> 직전에 출력하면 항상 description 보장.
  *
@@ -3545,11 +3559,7 @@ function della_theme_get_fallback_description() {
 	if ( $lawyer_slug && function_exists( 'della_theme_get_lawyer_by_slug' ) ) {
 		$lawyer = della_theme_get_lawyer_by_slug( $lawyer_slug );
 		if ( $lawyer && ! empty( $lawyer['name'] ) ) {
-			$specs = isset( $lawyer['specialties'] ) && is_array( $lawyer['specialties'] ) ? $lawyer['specialties'] : array();
-			$spec  = ! empty( $specs ) ? implode( '·', array_slice( $specs, 0, 3 ) ) : '강제추행·카촬·디지털성범죄';
-			$spec  = str_replace( array( '불법촬영', '카메라촬영' ), '카촬', $spec );
-			$desc  = $lawyer['name'] . ' 변호사 프로필. 수원 성범죄 전문변호사로 ' . $spec . ' 등 형사사건을 초기 상담부터 조사·재판까지 직접 대응합니다. 경력·전문분야 안내.';
-			return function_exists( 'della_theme_trim_meta_description' ) ? della_theme_trim_meta_description( $desc ) : $desc;
+			return della_theme_lawyer_description( $lawyer );
 		}
 	}
 
@@ -3571,11 +3581,7 @@ function della_theme_get_fallback_description() {
 		if ( $slug !== '' ) {
 			$lawyer = della_theme_get_lawyer_by_slug( $slug );
 			if ( $lawyer && ! empty( $lawyer['name'] ) ) {
-				$specs = isset( $lawyer['specialties'] ) && is_array( $lawyer['specialties'] ) ? $lawyer['specialties'] : array();
-				$spec  = ! empty( $specs ) ? implode( '·', array_slice( $specs, 0, 3 ) ) : '강제추행·카촬·디지털성범죄';
-				$spec  = str_replace( array( '불법촬영', '카메라촬영' ), '카촬', $spec );
-				$desc  = $lawyer['name'] . ' 변호사 프로필. 수원 성범죄 전문변호사로 ' . $spec . ' 등 형사사건을 초기 상담부터 조사·재판까지 직접 대응합니다. 경력·전문분야 안내.';
-				return function_exists( 'della_theme_trim_meta_description' ) ? della_theme_trim_meta_description( $desc ) : $desc;
+				return della_theme_lawyer_description( $lawyer );
 			}
 		}
 	}
