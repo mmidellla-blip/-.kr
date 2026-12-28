@@ -84,7 +84,7 @@ $hero_phone_tel  = 'tel:' . preg_replace( '/[^0-9+]/', '', $hero_phone );
 					</h2>
 					<?php if ( ! empty( $lawyer['items'] ) ) : ?>
 						<ul class="hero-lawyer-list" itemprop="description" aria-label="<?php echo esc_attr( $lawyer['name'] . ' 변호사 경력' ); ?>">
-							<?php foreach ( array_slice( $lawyer['items'], 0, 3 ) as $item ) : ?>
+							<?php foreach ( array_slice( $lawyer['highlights'] ?? $lawyer['items'], 0, 3 ) as $item ) : ?>
 								<li><?php echo esc_html( $item ); ?></li>
 							<?php endforeach; ?>
 						</ul>
