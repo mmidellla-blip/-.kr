@@ -55,7 +55,7 @@ $cards          = array(
 		'bullets' => array(
 			'조사 출석 동행, 질문 의도 파악, 진술 정리로 불필요한 확대 해석을 막습니다.',
 			'압수수색·휴대폰 포렌식·대질조사 등 주요 절차에 대응합니다.',
-			'수사 단계에서 무혐의(불송치)·기소유예 목표를 설정합니다.',
+			'경찰이 “혐의없음” 의견을 붙이면 공소청도 불기소할 가능성이 높아지므로, 경찰 조사부터 무혐의(불기소)·기소유예를 목표로 준비합니다.',
 		),
 	),
 	array(
@@ -72,7 +72,7 @@ $cards          = array(
 	array(
 		'num'     => '06',
 		'image'   => 'first-level-specialist-consultation.webp',
-		'title'   => '검찰 송치·재판 대응',
+		'title'   => '공소청 송치·재판 대응',
 		'body'    => '',
 		'bullets' => array(
 			'의견서 제출, 공소사실 분석, 증거능력 다툼으로 기소 방어를 진행합니다.',
@@ -98,8 +98,8 @@ $cards          = array(
 	<div class="process-cards-inner">
 		<header class="process-cards-header">
 			<div class="process-cards-header-text">
-				<h2 id="process-cards-heading" class="process-cards-title">성범죄 사건 진행 절차 | 수원 성범죄 전문변호사 팀 대응</h2>
-				<p class="process-cards-desc">성범죄 사건은 초기 진술·증거 보존·합의 전략이 결과를 좌우합니다.<br>법무법인 동주는 수원 성범죄 전문변호사 팀이 경찰조사부터 재판까지 단계별로 대응합니다.</p>
+				<h2 id="process-cards-heading" class="process-cards-title">성범죄 사건 진행 절차 | 수원 성범죄 전문변호사 대응</h2>
+				<p class="process-cards-desc">성범죄 사건은 초기 진술·증거 보존·합의 전략이 결과를 좌우합니다.<br>법무법인 동주는 수원 성범죄 전문변호사들이 경찰조사부터 재판까지 단계별로 대응합니다.</p>
 			</div>
 			<div class="process-cards-nav-wrap" aria-hidden="true">
 				<button type="button" class="process-cards-nav process-cards-prev" id="process-cards-prev" aria-label="<?php esc_attr_e( '이전 진행 절차', 'della-theme' ); ?>">
@@ -175,8 +175,8 @@ $cards          = array(
 		$howto_schema = array(
 			'@context'    => 'https://schema.org',
 			'@type'       => 'HowTo',
-			'name'        => '성범죄 사건 진행 절차 | 수원 성범죄 전문변호사 팀 대응',
-			'description' => '성범죄 사건은 초기 진술·증거 보존·합의 전략이 결과를 좌우합니다. 법무법인 동주는 수원 성범죄 전문변호사 팀이 경찰조사부터 재판까지 단계별로 대응합니다.',
+			'name'        => '성범죄 사건 진행 절차 | 수원 성범죄 전문변호사 대응',
+			'description' => '성범죄 사건은 초기 진술·증거 보존·합의 전략이 결과를 좌우합니다. 법무법인 동주는 수원 성범죄 전문변호사들이 경찰조사부터 재판까지 단계별로 대응합니다.',
 			'step'        => $howto_steps,
 		);
 		echo '<script type="application/ld+json">' . wp_json_encode( $howto_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';

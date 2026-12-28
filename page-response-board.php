@@ -229,7 +229,7 @@ get_header();
 			<header class="response-board-header">
 				<h1 class="response-board-title"><?php esc_html_e( '성범죄 대응정보', 'della-theme' ); ?></h1>
 				<p class="response-board-desc"><?php esc_html_e( '강간·강제추행·군성범죄·디지털성범죄·성매매·직장내성범죄·공공장소성범죄·미성년자대상성범죄 등 법조문, 판례, FAQ, 수사·재판 단계별 대응 가이드.', 'della-theme' ); ?></p>
-				<p class="response-board-intro">성범죄 사건은 초기 진술과 증거 보존이 결과에 큰 영향을 미칩니다. 이 페이지는 강제추행, 디지털성범죄, 아청법, 군성범죄 등 유형별 핵심 쟁점과 법조문·판례·FAQ를 정리해 제공합니다. 또한 경찰 조사, 검찰 송치, 재판 단계별로 확인해야 할 대응 포인트를 안내합니다. 필요한 주제를 선택해 빠르게 확인하세요.</p>
+				<p class="response-board-intro">성범죄 사건은 초기 진술과 증거 보존이 결과에 큰 영향을 미칩니다. 이 페이지는 강제추행, 디지털성범죄, 아청법, 군성범죄 등 유형별 핵심 쟁점과 법조문·판례·FAQ를 정리해 제공합니다. 또한 경찰 조사, 공소청 송치, 재판 단계별로 확인해야 할 대응 포인트를 안내합니다. 필요한 주제를 선택해 빠르게 확인하세요.</p>
 			</header>
 
 			<form class="response-board-search" role="search" method="get" action="<?php echo esc_url( $base_url ); ?>" aria-label="<?php esc_attr_e( '대응정보 검색', 'della-theme' ); ?>">

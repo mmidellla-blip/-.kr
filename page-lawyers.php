@@ -58,9 +58,9 @@ get_header();
 	<article class="lawyer-list-article">
 		<header class="lawyer-list-header">
 			<h1 class="lawyer-list-title">수원 성범죄 전문변호사<br>강제추행·카메라촬영·디지털성범죄 대응 변호사</h1>
-			<p class="lawyer-list-desc"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> 수원 성범죄 전문 변호사 팀 소개</p>
-			<p class="lawyer-list-intro">강제추행·카메라촬영·디지털성범죄·아청법 등 성범죄 사건을 전문 대응합니다. 경찰 조사부터 검찰·재판까지 체계적으로 전략을 수립해 의뢰인 권리를 보호합니다.</p>
-			<p class="lawyer-list-intro">초기 대응이 결과를 좌우합니다. 수원 성범죄 전문변호사 팀이 사건에 맞는 맞춤 전략으로 함께합니다.</p>
+			<p class="lawyer-list-desc"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> 수원 성범죄 전문 변호사 소개</p>
+			<p class="lawyer-list-intro">강제추행·카메라촬영·디지털성범죄·아청법 등 성범죄 사건을 전문 대응합니다. 경찰 조사부터 공소청·재판까지 체계적으로 전략을 수립해 의뢰인 권리를 보호합니다.</p>
+			<p class="lawyer-list-intro">초기 대응이 결과를 좌우합니다. 수원 성범죄 전문변호사들이 사건에 맞는 맞춤 전략으로 함께합니다.</p>
 		</header>
 
 		<section class="lawyer-list-section" aria-labelledby="lawyer-list-heading">
@@ -142,7 +142,7 @@ $lawyers_page_schema = array(
 	'name'        => '법무법인 동주 성범죄 전문변호사',
 	'areaServed'  => 'Suwon',
 	'serviceType' => 'Criminal Defense Lawyer',
-	'description' => '수원 성범죄 전문변호사 팀이 강제추행, 카메라촬영, 디지털성범죄 사건을 대응합니다.',
+	'description' => '수원 성범죄 전문변호사들이 강제추행, 카메라촬영, 디지털성범죄 사건을 대응합니다.',
 );
 ?>
 <script type="application/ld+json"><?php echo wp_json_encode( $lawyers_page_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?></script>
