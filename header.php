@@ -34,23 +34,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 	?>
 	<?php
 	// AIOSEO는 쪽마다 내보내는 메타가 달라서, 실제 출력에 없는 것만 테마가 채운다.
+	// 속성 순서·따옴표가 달라도 찾도록 태그로 읽는다. 배포 중 옛 functions.php와 함께 돌 수 있어 함수로 빼지 않는다.
 	ob_start();
 	wp_head();
 	$della_head = (string) ob_get_clean();
 	echo $della_head; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_head 출력 그대로.
-	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && ! preg_match( '/<meta name=["\']robots["\']/i', $della_head ) ) {
+	$della_has  = array();
+	$della_tags = new WP_HTML_Tag_Processor( $della_head );
+	while ( $della_tags->next_tag() ) {
+		if ( 'META' === $della_tags->get_tag() ) {
+			$della_has[ strtolower( (string) $della_tags->get_attribute( 'name' ) ) ]     = true;
+			$della_has[ strtolower( (string) $della_tags->get_attribute( 'property' ) ) ] = true;
+		} elseif ( 'LINK' === $della_tags->get_tag() && 'canonical' === strtolower( trim( (string) $della_tags->get_attribute( 'rel' ) ) ) ) {
+			$della_has['canonical'] = true;
+		}
+	}
+	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && empty( $della_has['robots'] ) ) {
 		echo '<meta name="robots" content="' . esc_attr( function_exists( 'della_theme_robots_content' ) ? della_theme_robots_content() : 'index,follow,max-image-preview:large' ) . '" />' . "\n";
 	}
-	if ( function_exists( 'della_theme_output_non_home_og_twitter_meta' ) && ! preg_match( '/<meta property=["\']og:title["\']/i', $della_head ) ) {
-		della_theme_output_non_home_og_twitter_meta();
+	if ( function_exists( 'della_theme_output_non_home_og_twitter_meta' ) ) {
+		della_theme_output_non_home_og_twitter_meta( empty( $della_has['og:title'] ), empty( $della_has['twitter:title'] ) );
 	}
-	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && function_exists( 'della_theme_get_canonical_url' ) && ! preg_match( '/<link rel=["\']canonical["\']/i', $della_head ) ) {
+	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && function_exists( 'della_theme_get_canonical_url' ) && empty( $della_has['canonical'] ) ) {
 		$canonical_url = della_theme_get_canonical_url();
 		if ( $canonical_url ) {
 			echo '<link rel="canonical" href="' . esc_url( $canonical_url ) . '">' . "\n";
 		}
 	}
-	if ( ! preg_match( '/<meta name=["\']description["\']/i', $della_head ) && ( ! function_exists( 'della_theme_should_run_seo' ) || della_theme_should_run_seo() ) && function_exists( 'della_theme_get_fallback_description' ) ) {
+	if ( empty( $della_has['description'] ) && ( ! function_exists( 'della_theme_should_run_seo' ) || della_theme_should_run_seo() ) && function_exists( 'della_theme_get_fallback_description' ) ) {
 		$della_desc = della_theme_get_fallback_description();
 		if ( is_string( $della_desc ) && trim( $della_desc ) !== '' ) {
 			echo '<meta name="description" content="' . esc_attr( trim( $della_desc ) ) . '" />' . "\n";

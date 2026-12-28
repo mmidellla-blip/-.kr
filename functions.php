@@ -14,12 +14,17 @@ define( 'DELLA_THEME_VERSION', '1.0.1' );
 
 /** /llms.txt (AI 검색용 사이트 안내) */
 require_once get_template_directory() . '/inc/llms-txt.php';
-require_once get_template_directory() . '/inc/aioseo-sitemap-lastmod.php';
 
 /** www → non-www 301 (운영 도메인만) */
 require_once get_template_directory() . '/inc/www-redirect.php';
-require_once get_template_directory() . '/inc/duplicate-post-redirect.php';
 require_once get_template_directory() . '/inc/indexnow-key.php';
+
+/** 사이트맵 수정일, 4238 → 4231 301. 이 파일이 inc보다 먼저 올라가도 사이트가 멈추지 않게 있을 때만 읽는다. */
+foreach ( array( 'aioseo-sitemap-lastmod.php', 'duplicate-post-redirect.php' ) as $della_inc ) {
+	if ( is_readable( get_template_directory() . '/inc/' . $della_inc ) ) {
+		require_once get_template_directory() . '/inc/' . $della_inc;
+	}
+}
 
 /** canonical·OG/Twitter URL 전용 기준 도메인 (내부 링크·home_url 과 분리). */
 if ( ! defined( 'DELLA_CANONICAL_BASE_URL' ) ) {
@@ -157,7 +162,7 @@ function della_theme_filter_aioseo_disable_canonical_url( $disabled ) {
 /**
  * AIOSEO 공유 정보에 비어 있는 설명문과 글의 대표 그림을 테마 값으로 채운다.
  * 테마 OG를 따로 내보내지 않게 되면서 사라지는 값을 지키기 위한 것.
- * shortcut: AIOSEO에서 글마다 공유 그림을 따로 정해도 대표 그림이 앞선다(지금 그런 글 없음). 따로 정할 일이 생기면 그 값을 먼저 확인할 것.
+ * AIOSEO에서 글마다 공유 그림을 따로 정했으면 그 주소·유형·alt를 건드리지 않는다.
  *
  * @param array<string, mixed> $tags   소셜 메타 태그.
  * @param string               $prefix 'og' 또는 'twitter'.
@@ -167,12 +172,21 @@ function della_theme_fill_aioseo_social_tags( $tags, $prefix ) {
 	if ( empty( $tags[ $prefix . ':description' ] ) ) {
 		$tags[ $prefix . ':description' ] = della_theme_get_fallback_description();
 	}
-	$image = is_singular() ? wp_get_attachment_image_src( (int) get_post_thumbnail_id( get_queried_object_id() ), 'large' ) : false;
+	$id    = is_singular() ? (int) get_post_thumbnail_id( get_queried_object_id() ) : 0;
+	$image = $id ? wp_get_attachment_image_src( $id, 'large' ) : false;
 	if ( ! $image ) {
 		return $tags;
 	}
-	$tags[ $prefix . ':image' ] = $image[0];
+	$meta   = aioseo()->meta->metaData->getMetaData( get_queried_object() );
+	$source = 'twitter' === $prefix && empty( $meta->twitter_use_og ) ? ( $meta->twitter_image_type ?? '' ) : ( $meta->og_image_type ?? '' );
+	if ( $source && 'default' !== $source && ! empty( $tags[ $prefix . ':image' ] ) ) {
+		return $tags;
+	}
+	// 그림을 바꾸면 유형과 alt도 그 그림의 것으로 맞춘다(빈 값은 AIOSEO가 뺀다).
+	$tags[ $prefix . ':image' ]     = $image[0];
+	$tags[ $prefix . ':image:alt' ] = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
 	if ( 'og' === $prefix ) {
+		$tags['og:image:type']       = (string) wp_check_filetype( (string) wp_parse_url( $image[0], PHP_URL_PATH ) )['type'];
 		$tags['og:image:secure_url'] = is_ssl() ? $image[0] : '';
 		$tags['og:image:width']      = $image[1];
 		$tags['og:image:height']     = $image[2];
@@ -1866,10 +1880,13 @@ add_action( 'wp_head', 'della_theme_homepage_seo_meta', 0 );
 
 /**
  * 홈 아닌 페이지에서 OG / Twitter 메타 출력 (og:site_name = 법인명, 홈과 동일 톤).
- * AIOSEO가 og:title을 내보내지 않은 쪽(분류·태그·날짜 등)에서만 header.php가 부른다.
+ * header.php가 실제 출력에 없는 쪽만 켜서 부른다(AIOSEO는 분류·태그·날짜 등에서 둘 다 내지 않음).
+ *
+ * @param bool $og      Open Graph를 낼지.
+ * @param bool $twitter Twitter 카드를 낼지.
  */
-function della_theme_output_non_home_og_twitter_meta() {
-	if ( ! della_theme_should_run_seo() || is_front_page() ) {
+function della_theme_output_non_home_og_twitter_meta( $og = true, $twitter = true ) {
+	if ( ( ! $og && ! $twitter ) || ! della_theme_should_run_seo() || is_front_page() ) {
 		return;
 	}
 	if ( ! apply_filters( 'della_theme_output_non_home_og_twitter', true ) ) {
@@ -1918,6 +1935,7 @@ function della_theme_output_non_home_og_twitter_meta() {
 	$lang = get_bloginfo( 'language' );
 	$lang = $lang ? $lang : 'ko_KR';
 	?>
+<?php if ( $og ) : ?>
 <!-- Open Graph (non-home) -->
 <meta property="og:type" content="<?php echo esc_attr( $type ); ?>">
 <meta property="og:site_name" content="<?php echo esc_attr( $firm_name ); ?>">
@@ -1928,12 +1946,15 @@ function della_theme_output_non_home_og_twitter_meta() {
 <meta property="og:image" content="<?php echo esc_url( $image ); ?>">
 <?php endif; ?>
 <meta property="og:locale" content="<?php echo esc_attr( str_replace( '-', '_', $lang ) ); ?>">
+<?php endif; ?>
+<?php if ( $twitter ) : ?>
 <!-- Twitter Card (non-home) -->
 <meta name="twitter:card" content="<?php echo $image ? 'summary_large_image' : 'summary'; ?>">
 <meta name="twitter:title" content="<?php echo esc_attr( $title ); ?>">
 <meta name="twitter:description" content="<?php echo esc_attr( $description ); ?>">
 <?php if ( $image ) : ?>
 <meta name="twitter:image" content="<?php echo esc_url( $image ); ?>">
+<?php endif; ?>
 <?php endif; ?>
 	<?php
 }
