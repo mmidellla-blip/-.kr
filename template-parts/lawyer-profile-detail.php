@@ -24,10 +24,8 @@ $info_tabs   = $specialties;
 ?>
 <section class="lawyer-profile-detail" role="region" aria-labelledby="lawyer-profile-detail-heading" aria-label="<?php echo esc_attr( $lawyer['name'] . ' ' . __( '상세 프로필', 'della-theme' ) ); ?>">
 	<div class="lawyer-profile-detail-inner">
-		<nav class="lawyer-profile-detail-nav" aria-label="<?php echo esc_attr( ! empty( $specialties ) ? __( '대변협 등록 전문분야', 'della-theme' ) : __( '상세 프로필', 'della-theme' ) ); ?>">
-			<?php if ( ! empty( $specialties ) ) : ?>
+		<nav class="lawyer-profile-detail-nav" aria-label="<?php esc_attr_e( '대변협 등록 전문분야', 'della-theme' ); ?>">
 			<p class="lawyer-profile-detail-nav-title"><?php esc_html_e( '대변협 등록 전문분야', 'della-theme' ); ?></p>
-			<?php endif; ?>
 			<ul class="lawyer-profile-detail-nav-list">
 				<li><a href="#lawyer-info" class="lawyer-profile-detail-nav-link"><?php esc_html_e( '변호사 정보', 'della-theme' ); ?></a></li>
 				<li><a href="#lawyer-education" class="lawyer-profile-detail-nav-link"><?php esc_html_e( '학력', 'della-theme' ); ?></a></li>
@@ -41,9 +39,9 @@ $info_tabs   = $specialties;
 		<div class="lawyer-profile-detail-main">
 			<h2 id="lawyer-profile-detail-heading" class="screen-reader-text"><?php echo esc_html( $lawyer['name'] . ' ' . __( '상세 프로필', 'della-theme' ) ); ?></h2>
 
-			<?php if ( ! empty( $specialties ) ) : ?>
 			<div class="lawyer-profile-detail-block lawyer-profile-detail-specialties-wrap" data-section="specialties">
 				<h3 class="lawyer-profile-detail-heading"><?php esc_html_e( '대한변호사협회 등록 전문분야', 'della-theme' ); ?></h3>
+				<?php if ( ! empty( $specialties ) ) : ?>
 					<div class="lawyer-specialties">
 						<?php
 						$icon_index = 0;
@@ -66,8 +64,8 @@ $info_tabs   = $specialties;
 							</span>
 						<?php endforeach; ?>
 					</div>
+				<?php endif; ?>
 			</div>
-			<?php endif; ?>
 
 			<div id="lawyer-info" class="lawyer-profile-detail-block">
 				<h3 class="lawyer-profile-detail-heading"><?php esc_html_e( '변호사 정보', 'della-theme' ); ?></h3>
