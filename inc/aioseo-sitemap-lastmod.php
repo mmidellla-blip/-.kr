@@ -21,19 +21,23 @@ function della_theme_sitemap_term_lastmod( $entry, $term_id, $taxonomy ) {
 	if ( ! in_array( $taxonomy, array( 'category', 'post_tag' ), true ) ) {
 		return $entry;
 	}
-	$ids = get_posts( array(
-		'post_type'              => 'post',
-		'post_status'            => 'publish',
-		'posts_per_page'         => 1,
-		'orderby'                => 'modified',
-		'order'                  => 'DESC',
-		'fields'                 => 'ids',
-		'update_post_meta_cache' => false,
-		'update_post_term_cache' => false,
-		// 하위 분류의 글도 포함(tax_query 기본값).
-		'tax_query'              => array( array( 'taxonomy' => $taxonomy, 'terms' => (int) $term_id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-	) );
-	$date = $ids ? get_post_modified_time( 'c', true, $ids[0] ) : '';
+	static $latest = array();
+	if ( ! isset( $latest[ $taxonomy ] ) ) {
+		global $wpdb;
+		$latest[ $taxonomy ] = array_column( (array) $wpdb->get_results( $wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- 분류마다 묻지 않고 한 번에 가져온다.
+			"SELECT tt.term_id, MAX(p.post_modified_gmt) AS latest
+			FROM {$wpdb->term_taxonomy} tt
+			INNER JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id
+			INNER JOIN {$wpdb->posts} p ON p.ID = tr.object_id
+			WHERE tt.taxonomy = %s AND p.post_type = 'post' AND p.post_status = 'publish'
+			GROUP BY tt.term_id",
+			$taxonomy
+		), ARRAY_A ), 'latest', 'term_id' );
+	}
+	// 하위 분류의 글도 포함.
+	$ids   = array_merge( array( (int) $term_id ), (array) get_term_children( (int) $term_id, $taxonomy ) );
+	$dates = array_intersect_key( $latest[ $taxonomy ], array_flip( $ids ) );
+	$date  = $dates ? str_replace( ' ', 'T', max( $dates ) ) . '+00:00' : '';
 	if ( $date ) {
 		$entry['lastmod'] = $date;
 	} else {
