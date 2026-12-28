@@ -1628,7 +1628,7 @@ function della_theme_document_title_parts( $parts ) {
 				return $parts;
 			}
 		}
-		$parts['title'] = della_theme_trim_document_title( '성범죄 전문변호사 소개 | 형사법 전문 변호사 팀 | 법무법인 동주' );
+		$parts['title'] = della_theme_trim_document_title( '성범죄 전문변호사 소개 | 형사법 전문 변호사 | 법무법인 동주' );
 		unset( $parts['tagline'], $parts['site'], $parts['page'] );
 		return $parts;
 	}
@@ -1783,7 +1783,7 @@ function della_theme_homepage_seo_meta() {
 	$twitter_site = apply_filters( 'della_theme_twitter_site', '' );
 
 	$title       = '수원 성범죄 전문변호사 | 강제추행·카메라촬영 대응 변호사 | 법무법인 동주';
-	$description = '수원 성범죄 전문변호사 법무법인 동주. 강제추행·카메라촬영·디지털 성범죄 사건 대응. 서울중앙지방검찰청 부장검사·국가정보원·경찰청 경력 변호사가 고소 전 합의부터 경찰조사, 검찰송치, 재판까지 직접 대응합니다. 수원 광교.';
+	$description = '수원 성범죄 전문변호사 법무법인 동주. 강제추행·카메라촬영·디지털 성범죄 사건 대응. 서울중앙지방검찰청 부장검사·국가정보원·경찰청 경력 변호사가 고소 전 합의부터 경찰조사, 공소청 송치, 재판까지 직접 대응합니다. 수원 광교.';
 	$robots      = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
 
 	$og_image_type = 'image/jpeg';
@@ -1985,7 +1985,7 @@ function della_theme_front_page_meta_100() {
 		'url'          => $base_url,
 		'image'        => $og_image ?: $logo_url,
 		'logo'         => $logo_url,
-		'description'  => '수원 성범죄 전문변호사 ' . della_theme_firm_name() . '. 강제추행·카메라촬영·디지털 성범죄 사건 대응. 고소 전 합의부터 경찰조사, 검찰송치, 재판까지 직접 대응합니다.',
+		'description'  => '수원 성범죄 전문변호사 ' . della_theme_firm_name() . '. 강제추행·카메라촬영·디지털 성범죄 사건 대응. 고소 전 합의부터 경찰조사, 공소청 송치, 재판까지 직접 대응합니다.',
 		'telephone'    => $tel_schema,
 		'email'        => is_email( $email ) ? $email : '',
 		'address'      => array(
@@ -2043,7 +2043,7 @@ function della_theme_get_hub_faq_items() {
 	$items = array(
 		array(
 			'question' => '성범죄 혐의를 받으면 가장 먼저 무엇을 해야 하나요?',
-			'answer'   => '혐의 내용을 확인한 뒤, 출석·조사 일정 전에 변호인과 상담하는 것이 좋습니다. 진술 방향, 증거 보관 여부, 압수수색 가능성 등을 미리 정리해 두면 경찰조사·검찰 송치·재판 단계에서 유리하게 대응할 수 있습니다. 수원 성범죄 변호사는 사건 단계별 전략을 안내합니다.',
+			'answer'   => '혐의 내용을 확인한 뒤, 출석·조사 일정 전에 변호인과 상담하는 것이 좋습니다. 진술 방향, 증거 보관 여부, 압수수색 가능성 등을 미리 정리해 두면 경찰조사·공소청 송치·재판 단계에서 유리하게 대응할 수 있습니다. 수원 성범죄 변호사는 사건 단계별 전략을 안내합니다.',
 		),
 		array(
 			'question' => '경찰조사 전에 합의를 시도해야 하나요?',
@@ -3537,7 +3537,7 @@ function della_theme_get_fallback_description() {
 		return wp_strip_all_tags( __( '페이지를 찾을 수 없습니다. 요청하신 주소가 잘못되었거나 변경되었을 수 있습니다. ', 'della-theme' ) . $law . ' ' . __( ' 수원 성범죄 전문 변호사 사이트 홈 또는 사이트맵으로 이동해 주세요.', 'della-theme' ) );
 	}
 	if ( is_front_page() ) {
-		return '수원 성범죄 전문변호사 ' . della_theme_firm_name() . '. 서울중앙지방검찰청 부장검사·국가정보원·경찰청 경력 변호사가 고소 전 합의부터 경찰조사, 검찰송치, 재판까지 직접 대응합니다. 수원 광교.';
+		return '수원 성범죄 전문변호사 ' . della_theme_firm_name() . '. 서울중앙지방검찰청 부장검사·국가정보원·경찰청 경력 변호사가 고소 전 합의부터 경찰조사, 공소청 송치, 재판까지 직접 대응합니다. 수원 광교.';
 	}
 
 	// 변호사 상세 — 쿼리 변수로 먼저 확인 (permalink 미사용/서버 차이 대응)
@@ -3582,7 +3582,7 @@ function della_theme_get_fallback_description() {
 
 	// 변호사 목록 페이지
 	if ( function_exists( 'della_theme_is_lawyers_page' ) && della_theme_is_lawyers_page() && ! get_query_var( 'lawyer_slug' ) ) {
-		return della_theme_firm_name() . ' 성범죄 전문변호사 팀을 소개합니다. 형사법 전문 변호사들이 성범죄 사건에서 경찰조사·검찰송치·재판까지 단계별 대응 전략을 체계적으로 설계합니다. 상담 전 변호사 경력과 전문분야를 확인하세요.';
+		return della_theme_firm_name() . ' 성범죄 전문변호사를 소개합니다. 형사법 전문 변호사들이 성범죄 사건에서 경찰조사·공소청 송치·재판까지 단계별 대응 전략을 체계적으로 설계합니다. 상담 전 변호사 경력과 전문분야를 확인하세요.';
 	}
 	// 대응정보 허브
 	if ( function_exists( 'della_theme_is_response_board_page' ) && della_theme_is_response_board_page() ) {
@@ -3858,7 +3858,7 @@ function della_theme_og_twitter_meta() {
 	if ( is_front_page() ) {
 		$description = della_theme_front_page_description();
 	} elseif ( della_theme_is_lawyers_page() ) {
-		$description = $law_firm_name . ' ' . __( '수원 성범죄 전문 변호사 팀 6인 소개. 강간·강제추행·불법촬영·디지털성범죄 등 성범죄 사건 초기 대응부터 재판까지 전문 변호사가 함께합니다.', 'della-theme' );
+		$description = $law_firm_name . ' ' . __( '수원 성범죄 전문 변호사 6인 소개. 강간·강제추행·불법촬영·디지털성범죄 등 성범죄 사건 초기 대응부터 재판까지 전문 변호사가 함께합니다.', 'della-theme' );
 		$lawyers = della_theme_get_lawyers();
 		$upload_dir = wp_upload_dir();
 		$img_base = $upload_dir['baseurl'] . '/2026/02';
@@ -4067,7 +4067,7 @@ function della_theme_schema_json_ld() {
 			'@context'        => 'https://schema.org',
 			'@type'           => 'ItemList',
 			'name'            => __( '성범죄 전문 변호사', 'della-theme' ),
-			'description'     => get_bloginfo( 'name' ) . ' ' . __( '수원 성범죄 전문 변호사 팀 소개', 'della-theme' ),
+			'description'     => get_bloginfo( 'name' ) . ' ' . __( '수원 성범죄 전문 변호사 소개', 'della-theme' ),
 			'url'             => della_theme_lawyers_page_url(),
 			'numberOfItems'   => count( $persons ),
 			'itemListElement' => array(),

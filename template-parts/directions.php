@@ -23,7 +23,7 @@ $directions_schema = array(
 	'@context'    => 'https://schema.org',
 	'@type'       => 'LegalService',
 	'name'        => get_bloginfo( 'name' ),
-	'description' => __( '성범죄 전문 법무법인, 수원 오시는 길 및 상담 예약', 'della-theme' ),
+	'description' => __( '법무법인 동주 수원 오시는 길 및 상담 예약', 'della-theme' ),
 	'url'         => home_url( '/' ),
 	'telephone'   => function_exists( 'della_theme_format_telephone_for_schema' ) ? della_theme_format_telephone_for_schema( $phone ) : $phone,
 	'address'     => array(
@@ -162,7 +162,7 @@ $directions_schema = array(
 			<div class="directions-notes">
 				<h3 class="directions-notes-title"><?php esc_html_e( '비고', 'della-theme' ); ?></h3>
 				<ul class="directions-notes-list">
-					<li><?php esc_html_e( '수원지방법원, 수원검찰청 맞은편 광교 원희캐슬법조타운 건물 지하주차장 이용', 'della-theme' ); ?></li>
+					<li><?php esc_html_e( '수원지방법원, 수원지방공소청 맞은편 광교 원희캐슬법조타운 건물 지하주차장 이용', 'della-theme' ); ?></li>
 					<li><?php esc_html_e( 'B동 가까운 곳에 주차 후, 반드시 B동 엘리베이터 이용 &gt; B동 9층으로 오시면 됩니다.', 'della-theme' ); ?></li>
 					<li><?php esc_html_e( "지하주차장 입구는 '광교동태전문점' 우측에 위치해있습니다.(기본 2시간 무료, 최대 3시간까지 지원 가능)", 'della-theme' ); ?></li>
 				</ul>
