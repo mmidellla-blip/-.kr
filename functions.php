@@ -14,6 +14,7 @@ define( 'DELLA_THEME_VERSION', '1.0.1' );
 
 /** /llms.txt (AI 검색용 사이트 안내) */
 require_once get_template_directory() . '/inc/llms-txt.php';
+require_once get_template_directory() . '/inc/aioseo-sitemap-lastmod.php';
 
 /** www → non-www 301 (운영 도메인만) */
 require_once get_template_directory() . '/inc/www-redirect.php';
