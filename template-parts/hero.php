@@ -19,7 +19,7 @@ $hero_legal_script = array(
 	'@context'    => 'https://schema.org',
 	'@type'       => 'LegalService',
 	'name'        => get_bloginfo( 'name' ),
-	'description' => get_bloginfo( 'description' ) ?: '형사사건 전문 변호사 팀. 같은 사건에 자신 있는 다른 변호사들이 모여 만드는 시너지.',
+	'description' => get_bloginfo( 'description' ) ?: '형사사건 전문 변호사들. 같은 사건에 자신 있는 다른 변호사들이 모여 만드는 시너지.',
 	'url'         => home_url( '/' ),
 	'image'       => array( array( '@type' => 'ImageObject', 'url' => $bg_url ) ),
 	'telephone'   => function_exists( 'della_theme_format_telephone_for_schema' ) ? della_theme_format_telephone_for_schema( get_theme_mod( 'della_phone', '1844-0952' ) ) : get_theme_mod( 'della_phone', '1844-0952' ),

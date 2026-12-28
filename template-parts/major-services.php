@@ -33,10 +33,10 @@ $stages = array(
 		),
 	),
 	array(
-		'title'     => '성범죄 검찰 송치 대응',
-		'content'   => '경찰 수사가 종료되면 사건은 검찰로 송치됩니다. 수원 성범죄 전문변호사는 사건 기록과 증거를 재검토하여 기소 여부에 영향을 미칠 수 있는 법리적 쟁점을 정리하고 대응 전략을 수립합니다.',
+		'title'     => '성범죄 공소청 송치 대응',
+		'content'   => '경찰 수사가 종료되면 사건은 공소청으로 송치됩니다. 수원 성범죄 전문변호사는 사건 기록과 증거를 재검토하여 기소 여부에 영향을 미칠 수 있는 법리적 쟁점을 정리하고 대응 전략을 수립합니다.',
 		'image'     => 'dongju-prosecution-stage.webp',
-		'image_alt' => '성범죄 검찰 송치 대응',
+		'image_alt' => '성범죄 공소청 송치 대응',
 		'order'     => 'image-first',
 		'bullets'   => array(
 			'사건 기록 및 증거 재분석',
@@ -63,12 +63,12 @@ $stages = array(
 	<div class="major-services-inner">
 		<h2 id="major-services-heading" class="major-services-title section-title">수원 성범죄 주요 서비스<br>강제추행·카메라촬영·아청법<br>사건 대응</h2>
 		<p class="major-services-desc section-desc">
-			법무법인 동주는 수원 성범죄 전문변호사 팀이 강제추행, 카메라촬영, 아청법 사건 등 다양한 성범죄 사건을 대응하고 있습니다.<br>
-			경찰 조사 단계부터 검찰 송치, 재판 대응까지 사건 단계별 전략을 수립하여 의뢰인의 권리를 보호합니다.
+			법무법인 동주는 수원 성범죄 전문변호사들이 강제추행, 카메라촬영, 아청법 사건 등 다양한 성범죄 사건을 대응하고 있습니다.<br>
+			경찰 조사 단계부터 공소청 송치, 재판 대응까지 사건 단계별 전략을 수립하여 의뢰인의 권리를 보호합니다.
 		</p>
 
 		<div class="major-services-diagram">
-			<img src="<?php echo esc_url( $uploads . 'dongju-legal-consultation.webp' ); ?>" alt="<?php esc_attr_e( '분야별 전문가 팀 구성', 'della-theme' ); ?>" class="major-services-diagram-img" width="600" height="400" loading="lazy">
+			<img src="<?php echo esc_url( $uploads . 'dongju-legal-consultation.webp' ); ?>" alt="<?php esc_attr_e( '분야별 변호사 구성', 'della-theme' ); ?>" class="major-services-diagram-img" width="600" height="400" loading="lazy">
 		</div>
 		<p class="major-services-keywords" aria-hidden="true">
 			<?php echo esc_html( implode( ' · ', $service_keywords ) ); ?>
@@ -145,7 +145,7 @@ $stages = array(
 			'@context'        => 'https://schema.org',
 			'@type'           => 'ItemList',
 			'name'            => '수원 성범죄 주요 서비스 | 강제추행·카메라촬영·아청법 사건 대응',
-			'description'     => '법무법인 동주는 수원 성범죄 전문변호사 팀이 강제추행, 카메라촬영, 아청법 사건 등 다양한 성범죄 사건을 대응합니다. 경찰 조사 단계부터 검찰 송치, 재판 대응까지 사건 단계별 전략을 수립합니다.',
+			'description'     => '법무법인 동주는 수원 성범죄 전문변호사들이 강제추행, 카메라촬영, 아청법 사건 등 다양한 성범죄 사건을 대응합니다. 경찰 조사 단계부터 공소청 송치, 재판 대응까지 사건 단계별 전략을 수립합니다.',
 			'itemListElement' => $list_items,
 		);
 		echo '<script type="application/ld+json">' . wp_json_encode( $itemlist_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
