@@ -15,34 +15,13 @@ $hero_dir   = $upload_dir['basedir'] . '/2026/02';
 $bg_url     = $hero_base . '/dongju-law-hero-banner.webp';
 $lawyers    = della_theme_get_lawyers();
 
-$hero_legal_script = array(
-	'@context'    => 'https://schema.org',
-	'@type'       => 'LegalService',
-	'name'        => get_bloginfo( 'name' ),
-	'description' => get_bloginfo( 'description' ) ?: '형사사건 전문 변호사들. 같은 사건에 자신 있는 다른 변호사들이 모여 만드는 시너지.',
-	'url'         => home_url( '/' ),
-	'image'       => array( array( '@type' => 'ImageObject', 'url' => $bg_url ) ),
-	'telephone'   => function_exists( 'della_theme_format_telephone_for_schema' ) ? della_theme_format_telephone_for_schema( get_theme_mod( 'della_phone', '1844-0952' ) ) : get_theme_mod( 'della_phone', '1844-0952' ),
-	'areaServed'  => array( '@id' => 'https://www.wikidata.org/wiki/Q884' ),
-	'priceRange'  => '상담 후 안내',
-	'employee'    => array(),
-);
-foreach ( $lawyers as $lawyer ) {
-	$hero_legal_script['employee'][] = array(
-		'@type'       => 'Person',
-		'name'        => $lawyer['name'],
-		'jobTitle'    => $lawyer['title'],
-		'description' => ! empty( $lawyer['items'] ) ? implode( ', ', $lawyer['items'] ) : '',
-	);
-}
-
 $hero_consult_url = 'https://sexcrimecenter-dongju.com/consultation';
 $hero_url_cases   = function_exists( 'della_theme_success_cases_page_url' ) ? della_theme_success_cases_page_url() : home_url( '/성범죄-성공사례/' );
 $hero_url_info   = function_exists( 'della_theme_response_board_page_url' ) ? della_theme_response_board_page_url() : home_url( '/성범죄-대응정보/' );
 $hero_phone      = get_theme_mod( 'della_phone', '1844-0952' );
 $hero_phone_tel  = 'tel:' . preg_replace( '/[^0-9+]/', '', $hero_phone );
 ?>
-<section id="hero" class="hero" aria-labelledby="hero-title" style="background-image: url(<?php echo esc_url( $bg_url ); ?>);" itemscope itemtype="https://schema.org/LegalService">
+<section id="hero" class="hero" aria-labelledby="hero-title" style="background-image: url(<?php echo esc_url( $bg_url ); ?>);">
 	<div class="hero-overlay" aria-hidden="true"></div>
 	<div class="hero-inner">
 		<h1 class="sr-only">수원 성범죄 전문변호사 | <?php echo esc_html( della_theme_firm_name() ); ?></h1>
@@ -130,5 +109,4 @@ $hero_phone_tel  = 'tel:' . preg_replace( '/[^0-9+]/', '', $hero_phone );
 			</a>
 		</div>
 	</div>
-	<script type="application/ld+json"><?php echo wp_json_encode( $hero_legal_script ); ?></script>
 </section>

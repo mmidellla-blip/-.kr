@@ -19,29 +19,6 @@ if ( ! $naver_reserve_url ) {
 }
 
 $full_street = trim( $road_address . ' ' . $road_address2 );
-$directions_schema = array(
-	'@context'    => 'https://schema.org',
-	'@type'       => 'LegalService',
-	'name'        => get_bloginfo( 'name' ),
-	'description' => __( '법무법인 동주 수원 오시는 길 및 상담 예약', 'della-theme' ),
-	'url'         => home_url( '/' ),
-	'telephone'   => function_exists( 'della_theme_format_telephone_for_schema' ) ? della_theme_format_telephone_for_schema( $phone ) : $phone,
-	'address'     => array(
-		'@type'           => 'PostalAddress',
-		'streetAddress'  => $full_street,
-		'addressLocality' => __( '수원시', 'della-theme' ),
-		'addressRegion'   => __( '경기', 'della-theme' ),
-	),
-	'geo'         => array(
-		'@type'     => 'GeoCoordinates',
-		'latitude'  => 37.2914787038032,
-		'longitude' => 127.06464575446904,
-	),
-	'openingHoursSpecification' => array(
-		array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ), 'opens' => '08:00', 'closes' => '23:59' ),
-		array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Saturday', 'Sunday' ), 'opens' => '09:00', 'closes' => '19:00' ),
-	),
-);
 ?>
 <section id="directions" class="directions" aria-labelledby="directions-heading">
 	<div class="directions-inner">
@@ -168,6 +145,5 @@ $directions_schema = array(
 				</ul>
 			</div>
 		</div>
-		<script type="application/ld+json"><?php echo wp_json_encode( $directions_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?></script>
 	</div>
 </section>

@@ -2024,6 +2024,15 @@ function della_theme_front_page_meta_100() {
 		'openingHoursSpecification' => $opening_hours,
 		'provider'     => array( '@id' => $organization_id ),
 	);
+	// 첫 화면의 LegalService는 이것 하나다. 변호사 정보도 여기에만 넣는다.
+	foreach ( della_theme_get_lawyers() as $lawyer ) {
+		$legal_service['employee'][] = array(
+			'@type'       => 'Person',
+			'name'        => $lawyer['name'],
+			'jobTitle'    => $lawyer['title'],
+			'description' => ! empty( $lawyer['items'] ) ? implode( ', ', $lawyer['items'] ) : '',
+		);
+	}
 	if ( is_string( $postal_code ) && trim( $postal_code ) !== '' ) {
 		$legal_service['address']['postalCode'] = trim( $postal_code );
 	}
