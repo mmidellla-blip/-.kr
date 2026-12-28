@@ -126,8 +126,8 @@ function della_theme_register_canonical_integrations() {
 		999
 	);
 
-	add_filter( 'aioseo_facebook_tags', 'della_theme_filter_aioseo_social_url', 999, 1 );
-	add_filter( 'aioseo_twitter_tags', 'della_theme_filter_aioseo_social_url', 999, 1 );
+	add_filter( 'aioseo_facebook_tags', 'della_theme_filter_aioseo_facebook_tags', 999, 1 );
+	add_filter( 'aioseo_twitter_tags', 'della_theme_filter_aioseo_twitter_tags', 999, 1 );
 	add_filter( 'aioseo_links', 'della_theme_filter_aioseo_remove_canonical_link', 999, 1 );
 
 	add_filter( 'wpseo_opengraph_url', 'della_theme_filter_wpseo_opengraph_url', 999, 1 );
@@ -160,12 +160,59 @@ function della_theme_filter_aioseo_disable_canonical_url( $disabled ) {
 }
 
 /**
- * AIOSEO Facebook/Twitter og:url 을 canonical 기준 도메인으로.
+ * AIOSEO 공유 정보에 비어 있는 설명문과 글의 대표 그림을 테마 값으로 채운다.
+ * 테마 OG를 따로 내보내지 않게 되면서 사라지는 값을 지키기 위한 것.
+ * AIOSEO에서 글마다 공유 그림을 따로 정했으면 그 주소·유형·alt를 건드리지 않는다.
  *
- * @param array<string, string> $tags 소셜 메타 태그.
- * @return array<string, string>
+ * @param array<string, mixed> $tags   소셜 메타 태그.
+ * @param string               $prefix 'og' 또는 'twitter'.
+ * @return array<string, mixed>
  */
-function della_theme_filter_aioseo_social_url( $tags ) {
+function della_theme_fill_aioseo_social_tags( $tags, $prefix ) {
+	if ( empty( $tags[ $prefix . ':description' ] ) ) {
+		$tags[ $prefix . ':description' ] = della_theme_get_fallback_description();
+	}
+	$id    = is_singular() ? (int) get_post_thumbnail_id( get_queried_object_id() ) : 0;
+	$image = $id ? wp_get_attachment_image_src( $id, 'large' ) : false;
+	if ( ! $image ) {
+		return $tags;
+	}
+	$meta   = aioseo()->meta->metaData->getMetaData( get_queried_object() );
+	$source = 'twitter' === $prefix && empty( $meta->twitter_use_og ) ? ( $meta->twitter_image_type ?? '' ) : ( $meta->og_image_type ?? '' );
+	if ( $source && 'default' !== $source && ! empty( $tags[ $prefix . ':image' ] ) ) {
+		return $tags;
+	}
+	// 그림을 바꾸면 유형과 alt도 그 그림의 것으로 맞춘다(빈 값은 AIOSEO가 뺀다).
+	$tags[ $prefix . ':image' ]     = $image[0];
+	$tags[ $prefix . ':image:alt' ] = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+	if ( 'og' === $prefix ) {
+		$tags['og:image:type']       = (string) wp_check_filetype( (string) wp_parse_url( $image[0], PHP_URL_PATH ) )['type'];
+		$tags['og:image:secure_url'] = is_ssl() ? $image[0] : '';
+		$tags['og:image:width']      = $image[1];
+		$tags['og:image:height']     = $image[2];
+	}
+	return $tags;
+}
+
+/**
+ * @param array<string, mixed> $tags AIOSEO Twitter 메타 태그.
+ * @return array<string, mixed>
+ */
+function della_theme_filter_aioseo_twitter_tags( $tags ) {
+	// 빈 배열은 AIOSEO가 이 쪽에 공유 정보를 내지 않는다는 뜻.
+	if ( ! della_theme_should_run_seo() || ! is_array( $tags ) || ! $tags ) {
+		return $tags;
+	}
+	return della_theme_fill_aioseo_social_tags( $tags, 'twitter' );
+}
+
+/**
+ * AIOSEO og:url 을 canonical 기준 도메인으로 맞추고 빈 값을 채운다.
+ *
+ * @param array<string, mixed> $tags AIOSEO Facebook 메타 태그.
+ * @return array<string, mixed>
+ */
+function della_theme_filter_aioseo_facebook_tags( $tags ) {
 	if ( ! della_theme_should_run_seo() || ! is_array( $tags ) ) {
 		return $tags;
 	}
@@ -173,7 +220,7 @@ function della_theme_filter_aioseo_social_url( $tags ) {
 	if ( $canonical ) {
 		$tags['og:url'] = $canonical;
 	}
-	return $tags;
+	return della_theme_fill_aioseo_social_tags( $tags, 'og' );
 }
 
 /**
@@ -1686,7 +1733,7 @@ function della_theme_remove_title_tag_on_front_page() {
 		return;
 	}
 	if ( is_front_page() ) {
-		remove_action( 'wp_head', 'wp_render_title_tag', 1 );
+		remove_action( 'wp_head', '_wp_render_title_tag', 1 );
 	}
 }
 add_action( 'wp', 'della_theme_remove_title_tag_on_front_page', 1 );
@@ -1833,10 +1880,13 @@ add_action( 'wp_head', 'della_theme_homepage_seo_meta', 0 );
 
 /**
  * 홈 아닌 페이지에서 OG / Twitter 메타 출력 (og:site_name = 법인명, 홈과 동일 톤).
- * SEO 플러그인 사용 시 중복되면 add_filter( 'della_theme_output_non_home_og_twitter', '__return_false' ); 로 비활성화.
+ * header.php가 실제 출력에 없는 쪽만 켜서 부른다(AIOSEO는 분류·태그·날짜 등에서 둘 다 내지 않음).
+ *
+ * @param bool $og      Open Graph를 낼지.
+ * @param bool $twitter Twitter 카드를 낼지.
  */
-function della_theme_output_non_home_og_twitter_meta() {
-	if ( ! della_theme_should_run_seo() || is_front_page() ) {
+function della_theme_output_non_home_og_twitter_meta( $og = true, $twitter = true ) {
+	if ( ( ! $og && ! $twitter ) || ! della_theme_should_run_seo() || is_front_page() ) {
 		return;
 	}
 	if ( ! apply_filters( 'della_theme_output_non_home_og_twitter', true ) ) {
@@ -1885,6 +1935,7 @@ function della_theme_output_non_home_og_twitter_meta() {
 	$lang = get_bloginfo( 'language' );
 	$lang = $lang ? $lang : 'ko_KR';
 	?>
+<?php if ( $og ) : ?>
 <!-- Open Graph (non-home) -->
 <meta property="og:type" content="<?php echo esc_attr( $type ); ?>">
 <meta property="og:site_name" content="<?php echo esc_attr( $firm_name ); ?>">
@@ -1895,6 +1946,8 @@ function della_theme_output_non_home_og_twitter_meta() {
 <meta property="og:image" content="<?php echo esc_url( $image ); ?>">
 <?php endif; ?>
 <meta property="og:locale" content="<?php echo esc_attr( str_replace( '-', '_', $lang ) ); ?>">
+<?php endif; ?>
+<?php if ( $twitter ) : ?>
 <!-- Twitter Card (non-home) -->
 <meta name="twitter:card" content="<?php echo $image ? 'summary_large_image' : 'summary'; ?>">
 <meta name="twitter:title" content="<?php echo esc_attr( $title ); ?>">
@@ -1902,9 +1955,9 @@ function della_theme_output_non_home_og_twitter_meta() {
 <?php if ( $image ) : ?>
 <meta name="twitter:image" content="<?php echo esc_url( $image ); ?>">
 <?php endif; ?>
+<?php endif; ?>
 	<?php
 }
-add_action( 'wp_head', 'della_theme_output_non_home_og_twitter_meta', 1 );
 
 /**
  * 스키마용 sameAs URL 목록 (Organization / LegalService 공통)
