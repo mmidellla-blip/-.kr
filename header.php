@@ -18,9 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<meta name="format-detection" content="telephone=yes">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php
-	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && ! is_front_page() ) {
-		echo '<meta name="robots" content="' . esc_attr( function_exists( 'della_theme_robots_content' ) ? della_theme_robots_content() : 'index,follow,max-image-preview:large' ) . '" />' . "\n";
-	}
 	// LCP: 히어로 이미지 preload (상대경로로 출력 — 도메인 변경 시에도 동작)
 	if ( is_front_page() ) {
 		$della_ud = wp_upload_dir();
@@ -35,17 +32,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 		}
 	}
 	?>
-	<?php wp_head(); ?>
 	<?php
-	// Canonical: wp_head(플러그인) 이후 단 1회만 출력 — DELLA_CANONICAL_BASE_URL + REQUEST_URI 경로.
-	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && function_exists( 'della_theme_get_canonical_url' ) ) {
+	// AIOSEO는 쪽마다 내보내는 메타가 달라서, 실제 출력에 없는 것만 테마가 채운다.
+	ob_start();
+	wp_head();
+	$della_head = (string) ob_get_clean();
+	echo $della_head; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_head 출력 그대로.
+	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && ! preg_match( '/<meta name=["\']robots["\']/i', $della_head ) ) {
+		echo '<meta name="robots" content="' . esc_attr( function_exists( 'della_theme_robots_content' ) ? della_theme_robots_content() : 'index,follow,max-image-preview:large' ) . '" />' . "\n";
+	}
+	if ( function_exists( 'della_theme_output_non_home_og_twitter_meta' ) && ! preg_match( '/<meta property=["\']og:title["\']/i', $della_head ) ) {
+		della_theme_output_non_home_og_twitter_meta();
+	}
+	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && function_exists( 'della_theme_get_canonical_url' ) && ! preg_match( '/<link rel=["\']canonical["\']/i', $della_head ) ) {
 		$canonical_url = della_theme_get_canonical_url();
 		if ( $canonical_url ) {
 			echo '<link rel="canonical" href="' . esc_url( $canonical_url ) . '">' . "\n";
 		}
 	}
-	// AIOSEO/테마 메타에 description이 없을 때를 대비해 테마에서 1회 출력 (홈은 홈 전용 메타에서 처리하므로 제외)
-	if ( ! is_front_page() && ( ! function_exists( 'della_theme_should_run_seo' ) || della_theme_should_run_seo() ) && function_exists( 'della_theme_get_fallback_description' ) ) {
+	if ( ! preg_match( '/<meta name=["\']description["\']/i', $della_head ) && ( ! function_exists( 'della_theme_should_run_seo' ) || della_theme_should_run_seo() ) && function_exists( 'della_theme_get_fallback_description' ) ) {
 		$della_desc = della_theme_get_fallback_description();
 		if ( is_string( $della_desc ) && trim( $della_desc ) !== '' ) {
 			echo '<meta name="description" content="' . esc_attr( trim( $della_desc ) ) . '" />' . "\n";
