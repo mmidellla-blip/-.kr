@@ -68,7 +68,7 @@ $stages = array(
 		</p>
 
 		<div class="major-services-diagram">
-			<img src="<?php echo esc_url( $uploads . 'dongju-legal-consultation.webp' ); ?>" alt="<?php esc_attr_e( '분야별 전문가 팀 구성', 'della-theme' ); ?>" class="major-services-diagram-img" width="600" height="400" loading="lazy">
+			<img src="<?php echo esc_url( $uploads . 'dongju-legal-consultation.webp' ); ?>" alt="<?php esc_attr_e( '분야별 변호사 구성', 'della-theme' ); ?>" class="major-services-diagram-img" width="600" height="400" loading="lazy">
 		</div>
 		<p class="major-services-keywords" aria-hidden="true">
 			<?php echo esc_html( implode( ' · ', $service_keywords ) ); ?>
