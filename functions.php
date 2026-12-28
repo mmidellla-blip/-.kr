@@ -19,6 +19,13 @@ require_once get_template_directory() . '/inc/llms-txt.php';
 require_once get_template_directory() . '/inc/www-redirect.php';
 require_once get_template_directory() . '/inc/indexnow-key.php';
 
+/** 새로 더한 파일은 배포나 되돌리기 중간에 없을 수 있어, 있을 때만 읽는다. */
+foreach ( array( 'duplicate-post-redirect.php' ) as $della_inc ) {
+	if ( is_readable( get_template_directory() . '/inc/' . $della_inc ) ) {
+		require_once get_template_directory() . '/inc/' . $della_inc;
+	}
+}
+
 /** canonical·OG/Twitter URL 전용 기준 도메인 (내부 링크·home_url 과 분리). */
 if ( ! defined( 'DELLA_CANONICAL_BASE_URL' ) ) {
 	define( 'DELLA_CANONICAL_BASE_URL', 'https://수원성범죄전문변호사.kr' );
