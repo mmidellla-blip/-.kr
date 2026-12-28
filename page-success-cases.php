@@ -115,7 +115,7 @@ get_header();
 			<header class="response-board-header">
 				<h1 class="response-board-title"><?php esc_html_e( '성범죄 성공사례', 'della-theme' ); ?></h1>
 				<p class="response-board-intro success-cases-intro">성범죄 사건은 초기 대응과 진술 방향에 따라 결과가 크게 달라질 수 있습니다.<br>법무법인 동주는 강제추행·불법촬영·디지털성범죄·아청법 사건을 실제 사건 경험을 바탕으로 대응하고 있으며, 무혐의·불송치·기소유예·무죄 등 결과를 이끈 성공사례를 유형별로 정리했습니다.</p>
-				<p class="response-board-intro success-cases-intro">경찰 조사부터 검찰 송치, 재판까지 단계별로 어떤 전략이 중요한지 사례를 통해 확인하세요.</p>
+				<p class="response-board-intro success-cases-intro">경찰 조사부터 공소청 송치, 재판까지 단계별로 어떤 전략이 중요한지 사례를 통해 확인하세요.</p>
 			</header>
 
 			<form class="response-board-search" role="search" method="get" action="<?php echo esc_url( $base_url ); ?>" aria-label="<?php esc_attr_e( '성공사례 검색', 'della-theme' ); ?>">
@@ -292,7 +292,7 @@ get_header();
 					<p class="internal-links-label">다음에 보면 좋은 안내</p>
 					<div class="internal-links-actions">
 						<a href="<?php echo esc_url( function_exists( 'della_theme_response_board_page_url' ) ? della_theme_response_board_page_url() : home_url( '/info/' ) ); ?>">성범죄 유형별 대응 가이드</a>
-						<a href="<?php echo esc_url( function_exists( 'della_theme_lawyers_page_url' ) ? della_theme_lawyers_page_url() : home_url( '/lawyer/' ) ); ?>">대응 변호사 팀 소개</a>
+						<a href="<?php echo esc_url( function_exists( 'della_theme_lawyers_page_url' ) ? della_theme_lawyers_page_url() : home_url( '/lawyer/' ) ); ?>">대응 변호사 소개</a>
 						<a href="<?php echo esc_url( function_exists( 'della_theme_consultation_url' ) ? della_theme_consultation_url() : home_url( '/' ) ); ?>">법률 상담 예약</a>
 					</div>
 				</div>
