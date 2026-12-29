@@ -144,3 +144,25 @@ add_filter( 'aioseo_description', function ( $description ) {
 	}
 	return '' !== $made[ $id ] ? $made[ $id ] : $description;
 } );
+
+/**
+ * "쪽 이름 사이트 이름[ Page N]" 모양의 제목을 "쪽 이름[ N쪽] | 법무법인 동주"로 바꾼다. 그 모양이 아니면 그대로 둔다.
+ */
+function della_theme_list_title( $title, $site, $lawyer = '' ) {
+	if ( '' === $site || ! preg_match( '/^(.+?)\s+' . preg_quote( $site, '/' ) . '(?:\s+Page\s+(\d+))?$/us', trim( $title ), $m ) ) {
+		return $title;
+	}
+	// 변호사 6명의 소개 쪽은 쪽 이름이 모두 같아 이름으로 나눈다.
+	$name = '' !== $lawyer ? $lawyer . ' 변호사 프로필' : trim( $m[1] );
+	return $name . ( empty( $m[2] ) ? '' : ' ' . $m[2] . '쪽' ) . ' | 법무법인 동주';
+}
+
+// 목록·분류·태그·검색·고정 쪽: AIOSEO가 쪽 이름 뒤에 구분자 없이 긴 사이트 이름을 붙인다. 글과 첫 화면은 건드리지 않는다.
+add_filter( 'aioseo_title', function ( $title ) {
+	if ( ! is_string( $title ) || is_singular( 'post' ) || is_front_page() || ! della_theme_should_run_seo() ) {
+		return $title;
+	}
+	$slug   = get_query_var( 'lawyer_slug' );
+	$lawyer = $slug && function_exists( 'della_theme_get_lawyer_by_slug' ) ? della_theme_get_lawyer_by_slug( $slug ) : null;
+	return della_theme_list_title( $title, wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ), is_array( $lawyer ) && ! empty( $lawyer['name'] ) ? (string) $lawyer['name'] : '' );
+} );
