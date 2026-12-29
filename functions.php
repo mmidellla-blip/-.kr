@@ -1692,7 +1692,8 @@ function della_theme_remove_title_tag_on_front_page() {
 		return;
 	}
 	if ( is_front_page() ) {
-		remove_action( 'wp_head', 'wp_render_title_tag', 1 );
+		// 코어가 거는 함수 이름은 밑줄로 시작한다. 밑줄이 없으면 떼어지지 않아 title이 둘이 된다.
+		remove_action( 'wp_head', '_wp_render_title_tag', 1 );
 	}
 }
 add_action( 'wp', 'della_theme_remove_title_tag_on_front_page', 1 );
