@@ -1260,6 +1260,17 @@ article.page:last-child {
   }
 }
 
+/* 1535px 이하: 본문 옆 여백이 메뉴보다 좁아 글을 가리므로, 글자를 아이콘 아래로 내려 메뉴 폭을 줄임 */
+@media (min-width: 768px) and (max-width: 1535px) {
+  .quick-menu-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 0.625rem;
+  }
+}
+
 /* 모바일: 퀵메뉴 숨김 (필요 시 display 제거하면 하단 바로 표시) */
 @media (max-width: 767px) {
   .quick-menu {
