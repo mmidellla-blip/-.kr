@@ -149,7 +149,7 @@ add_filter( 'aioseo_description', function ( $description ) {
  * "쪽 이름 사이트 이름[ Page N]" 모양의 제목을 "쪽 이름[ N쪽] | 법무법인 동주"로 바꾼다. 그 모양이 아니면 그대로 둔다.
  */
 function della_theme_list_title( $title, $site, $lawyer = '' ) {
-	if ( '' === $site || ! preg_match( '/^(.+?)\s+' . preg_quote( $site, '/' ) . '(?:\s+Page\s+(\d+))?$/us', trim( $title ), $m ) ) {
+	if ( '' === $site || ! preg_match( '/^(.+?)\s+' . preg_quote( $site, '/' ) . '(?:(?:\s|&nbsp;)+Page\s+(\d+))?$/us', trim( $title ), $m ) ) {
 		return $title;
 	}
 	// 변호사 6명의 소개 쪽은 쪽 이름이 모두 같아 이름으로 나눈다.
