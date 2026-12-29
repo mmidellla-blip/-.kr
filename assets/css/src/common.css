@@ -1047,10 +1047,10 @@ article.page:last-child {
 .entry-content h4, .entry-content h5, .entry-content h6 {
   font-family: var(--della-font-serif-kr);
 }
-.entry-content h1 { font-size: 1.625rem; margin: 1.75rem 0 0.625rem; line-height: 1.35; }
-.entry-content h2 { font-size: 1.375rem; margin: 1.5rem 0 0.5rem; line-height: 1.35; }
-.entry-content h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; line-height: 1.4; }
-.entry-content h4, .entry-content h5, .entry-content h6 { font-size: 1.125rem; margin: 1rem 0 0.5rem; line-height: 1.4; }
+.entry-content h1, .entry-content .della-was-h1 { font-size: 1.625rem; margin: 1.75rem 0 0.625rem; line-height: 1.35; }
+.entry-content h2, .entry-content .della-was-h2 { font-size: 1.375rem; margin: 1.5rem 0 0.5rem; line-height: 1.35; }
+.entry-content h3, .entry-content .della-was-h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; line-height: 1.4; }
+.entry-content h4, .entry-content h5, .entry-content h6, .entry-content .della-was-h4 { font-size: 1.125rem; margin: 1rem 0 0.5rem; line-height: 1.4; }
 
 .entry-content p {
   margin: 0 0 var(--space-3);

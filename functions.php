@@ -20,7 +20,7 @@ require_once get_template_directory() . '/inc/www-redirect.php';
 require_once get_template_directory() . '/inc/indexnow-key.php';
 
 /** 새로 더한 파일은 배포나 되돌리기 중간에 없을 수 있어, 있을 때만 읽는다. */
-foreach ( array( 'duplicate-post-redirect.php', 'aioseo-sitemap-lastmod.php', 'tag-noindex.php', 'title-description.php' ) as $della_inc ) {
+foreach ( array( 'duplicate-post-redirect.php', 'aioseo-sitemap-lastmod.php', 'tag-noindex.php', 'title-description.php', 'content-h1.php' ) as $della_inc ) {
 	if ( is_readable( get_template_directory() . '/inc/' . $della_inc ) ) {
 		require_once get_template_directory() . '/inc/' . $della_inc;
 	}
