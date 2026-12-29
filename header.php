@@ -18,9 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<meta name="format-detection" content="telephone=yes">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php
-	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && ! is_front_page() ) {
-		echo '<meta name="robots" content="' . esc_attr( function_exists( 'della_theme_robots_content' ) ? della_theme_robots_content() : 'index,follow,max-image-preview:large' ) . '" />' . "\n";
-	}
 	// LCP: 히어로 이미지 preload (상대경로로 출력 — 도메인 변경 시에도 동작)
 	if ( is_front_page() ) {
 		$della_ud = wp_upload_dir();
@@ -50,6 +47,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 			$della_has[ strtolower( (string) $della_tags->get_attribute( 'property' ) ) ] = true;
 		} elseif ( 'LINK' === $della_tags->get_tag() && 'canonical' === strtolower( trim( (string) $della_tags->get_attribute( 'rel' ) ) ) ) {
 			$della_has['canonical'] = true;
+		}
+	}
+	// 로봇 표시는 쪽마다 한 줄: wp_head(AIOSEO)가 이미 냈으면 테마는 내지 않는다. 테마가 noindex로 정한 쪽(태그)은 반드시 낸다.
+	if ( function_exists( 'della_theme_should_run_seo' ) && della_theme_should_run_seo() && ! is_front_page() ) {
+		$della_robots = function_exists( 'della_theme_robots_content' ) ? della_theme_robots_content() : 'index,follow,max-image-preview:large';
+		if ( empty( $della_has['robots'] ) || false !== strpos( $della_robots, 'noindex' ) ) {
+			echo '<meta name="robots" content="' . esc_attr( $della_robots ) . '" />' . "\n";
 		}
 	}
 	if ( function_exists( 'della_theme_output_non_home_og_twitter_meta' ) ) {
